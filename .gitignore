@@ -1,0 +1,15 @@
+# Secrets and local-only
+.env
+*.env
+.config/
+**/*token*
+**/*secret*
+
+# Internal ops (IPs, host-specific notes, scripts)
+rocinante-handoff/
+roci-netmon*.txt
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
