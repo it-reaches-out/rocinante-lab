@@ -6,8 +6,11 @@
 **/*secret*
 
 # Internal ops (IPs, host-specific notes, scripts)
+# Working state lives in the private rocinante-lab-ops repo, not here.
 rocinante-handoff/
-roci-netmon*.txt
+roci-netmon*
+596.36-release-notes.pdf
+tmp/
 
 # OS / editor
 .DS_Store
