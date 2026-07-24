@@ -19,4 +19,4 @@ Proxmox on the **Intel iGPU** runs always-on media (LXC), ingress/monitoring (LX
 
 ## Related
 
-Operational runbooks, scripts, and host-specific notes live in a private local workspace — not in this public repo.
+Operational runbooks, scripts, config snapshots, and host-specific notes live in a separate private repo — not here. This repo is documentation only; it is not the source of truth for the running system.

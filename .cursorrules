@@ -1,0 +1,33 @@
+# Rocinante Lab — working rules
+
+This directory is a clone of the PUBLIC `rocinante-lab` repo: a curated, audience-facing
+architecture writeup. No host-specific IPs, credentials, session notes, backlog, or scripts
+belong in it.
+
+## Source of truth
+
+Do NOT treat any file in this working directory as current lab state, and do not rely on
+your own memory of prior sessions. Actual working state lives in the PRIVATE companion repo
+`rocinante-lab-ops`, checked out at `rocinante-handoff/` (gitignored here — it is its own
+git repo with its own remote).
+
+Three sessions share that repo: this one, a Claude Code session on this Mac, and a Claude Code
+session running on the Proxmox host itself (CT111) which has real SSH/`pct` access. The on-host
+session is authoritative for live lab state.
+
+## Rules
+
+- **Pull before reading.** Run `git -C rocinante-handoff pull --rebase` at the start of a
+  session and again before acting on `SESSION_NOTES.md` / `BACKLOG.md` — both are edited by
+  multiple sessions, and stale reads are the main failure mode here.
+- **Commit at logical checkpoints**, not on a timer: after a discrete task, after a backlog
+  update, after a config snapshot changes, before handing work off. Push after every commit.
+- **Surface merge conflicts, don't auto-resolve them**, especially in `SESSION_NOTES.md` and
+  `BACKLOG.md`. A bad auto-merge silently loses real state.
+- **Never commit literal secrets**, even to the private repo. Redact or template credential
+  values in config snapshots; reference external secret files the way the existing scripts do
+  (e.g. `scripts/ha-assist-setup.py` reads a token from `~/.config/rocinante/ha_token`).
+- **Never move content from the private repo into this public one** without explicit
+  confirmation and a deliberate re-review for host-specific or sensitive detail.
+- Prefer `git -C <path> ...` over `cd` for git operations, so the target repo is unambiguous
+  regardless of working directory.
